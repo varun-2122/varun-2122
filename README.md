@@ -4,11 +4,11 @@
 
 **Backend & distributed systems | Competitive programmer | Building things that scale**
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](<LINKEDIN_URL>)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/varun-dixit-10626333a/)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:varunn.dixitt@gmail.com)
-[![Portfolio](https://img.shields.io/badge/Portfolio-58A6FF?style=for-the-badge&logo=googlechrome&logoColor=white)](<PORTFOLIO_URL>)
-[![Codeforces](https://img.shields.io/badge/Codeforces-1F8ACB?style=for-the-badge&logo=codeforces&logoColor=white)](<CODEFORCES_URL>)
-[![LeetCode](https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](<LEETCODE_URL>)
+[![LeetCode](https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](https://leetcode.com/u/Varun-2122/)
+[![Codeforces](https://img.shields.io/badge/Codeforces-1F8ACB?style=for-the-badge&logo=codeforces&logoColor=white)](https://codeforces.com/profile/varunn-2110)
+[![CodeChef](https://img.shields.io/badge/CodeChef-5B4638?style=for-the-badge&logo=codechef&logoColor=white)](https://www.codechef.com/users/easy_trust_71)
 
 </div>
 
@@ -175,18 +175,6 @@ const varun = {
 
 ---
 
-<h2 align="center">📊 GitHub Stats</h2>
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=varun-2122&show_icons=true&theme=tokyonight&bg_color=0d1117&border_color=30363d&title_color=58a6ff&icon_color=58a6ff&text_color=c9d1d9&hide_border=false" height="165" alt="Varun's GitHub Stats" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=varun-2122&layout=compact&theme=tokyonight&bg_color=0d1117&border_color=30363d&title_color=58a6ff&text_color=c9d1d9&hide_border=false" height="165" alt="Top Languages" />
-</p>
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=varun-2122&theme=tokyonight&background=0d1117&border=30363d&ring=58a6ff&fire=ff7b72&currStreakLabel=58a6ff&sideLabels=c9d1d9&currStreakNum=ffffff&sideNums=c9d1d9&dates=8b949e" alt="GitHub Streak" />
-</p>
-
----
-
 <h2 align="center">🚀 Contribution Invaders</h2>
 
 <p align="center">
@@ -210,27 +198,17 @@ const varun = {
 
 ---
 
-<h2 align="center">⚡ Recent Activity</h2>
-
-<!--ACTIVITY-START-->
-- `2026-12-11` · Pushed [`87e05fc`](https://github.com/varun-2122/FlyDecode3D/commit/87e05fc87550dd21f4de0126b3f887c278262bd1) to `main` in [varun-2122/FlyDecode3D](https://github.com/varun-2122/FlyDecode3D)
-- `2026-12-11` · Pushed [`4ced469`](https://github.com/varun-2122/FlyDecode3D/commit/4ced469e790cfb3c390f8f9c127b4a0f7e994a64) to `main` in [varun-2122/FlyDecode3D](https://github.com/varun-2122/FlyDecode3D)
-- `2026-12-08` · Pushed [`0288ef7`](https://github.com/varun-2122/FlyDecode3D/commit/0288ef74f2392ffce215317792daf147fd34012d) to `main` in [varun-2122/FlyDecode3D](https://github.com/varun-2122/FlyDecode3D)
-- `2026-12-07` · Pushed [`c1d32e7`](https://github.com/varun-2122/FlyDecode3D/commit/c1d32e70e54ec74596a7e1bc554b27a71902ea92) to `main` in [varun-2122/FlyDecode3D](https://github.com/varun-2122/FlyDecode3D)
-- `2026-12-06` · Pushed [`94c8281`](https://github.com/varun-2122/FlyDecode3D/commit/94c8281d1d0f7ac664c2521846c783de630c44f6) to `main` in [varun-2122/FlyDecode3D](https://github.com/varun-2122/FlyDecode3D)
-<!--ACTIVITY-END-->
-
----
-
 <div align="center">
 
 ### 🤝 Let's Connect
 
 🟢 **Open to SDE internships (Jan–Jun 2027 / Summer 2027) · Bhopal, India · Open to relocation**
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](<LINKEDIN_URL>)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/varun-dixit-10626333a/)
 [![Email](https://img.shields.io/badge/varunn.dixitt@gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:varunn.dixitt@gmail.com)
-[![Portfolio](https://img.shields.io/badge/Portfolio-58A6FF?style=flat-square&logo=googlechrome&logoColor=white)](<PORTFOLIO_URL>)
+[![LeetCode](https://img.shields.io/badge/LeetCode-FFA116?style=flat-square&logo=leetcode&logoColor=black)](https://leetcode.com/u/Varun-2122/)
+[![Codeforces](https://img.shields.io/badge/Codeforces-1F8ACB?style=flat-square&logo=codeforces&logoColor=white)](https://codeforces.com/profile/varunn-2110)
+[![CodeChef](https://img.shields.io/badge/CodeChef-5B4638?style=flat-square&logo=codechef&logoColor=white)](https://www.codechef.com/users/easy_trust_71)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/varun-2122)
 
 *"Make it work, make it right, make it fast."* — Thanks for visiting!

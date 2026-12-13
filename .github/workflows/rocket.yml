@@ -2,8 +2,8 @@ name: Generate Contribution Rocket SVG
 
 on:
   schedule:
-    # Runs daily at 00:00 UTC
-    - cron: "0 0 * * *"
+    # Runs every 6 hours to keep contribution graph and live stats fresh
+    - cron: "0 */6 * * *"
   workflow_dispatch:
   push:
     branches:

@@ -139,6 +139,37 @@ def fmt_pct(t: float, total: float) -> str:
     return f"{pct:.3f}%"
 
 
+def compute_streaks(weeks: list[dict[str, Any]]) -> tuple[int, int]:
+    """Compute (current_streak, longest_streak) in days from calendar weeks."""
+    days = sorted(
+        (d for w in weeks for d in w.get("contributionDays", []) if d.get("date")),
+        key=lambda d: d["date"],
+    )
+    if not days:
+        return 0, 0
+
+    longest = 0
+    running = 0
+    for d in days:
+        if d.get("contributionCount", 0) > 0:
+            running += 1
+            longest = max(longest, running)
+        else:
+            running = 0
+
+    # Current streak: allow today's count to still be 0 if yesterday had contributions
+    idx = len(days) - 1
+    if days[idx].get("contributionCount", 0) == 0 and idx > 0 and days[idx - 1].get("contributionCount", 0) > 0:
+        idx -= 1
+
+    current = 0
+    while idx >= 0 and days[idx].get("contributionCount", 0) > 0:
+        current += 1
+        idx -= 1
+
+    return current, longest
+
+
 def build_timeline(weeks: list[dict[str, Any]], x0: float, y0: float, cell: float, pitch: float, rocket_y: float):
     """Simulate smooth rocket traversal and bottom-to-top column shooting."""
     rocket_tip_y = rocket_y - 20.0
@@ -449,6 +480,7 @@ def render_svg(calendar: dict[str, Any], theme_name: str, username: str) -> str:
 
     style_block = "\n    ".join(css_lines)
     targets_count = len(shots)
+    current_streak, longest_streak = compute_streaks(weeks)
 
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" role="img" aria-label="Contribution Rocket Invaders for {safe_user}">
   <title>Contribution Rocket Invaders - {safe_user}</title>
@@ -466,7 +498,7 @@ def render_svg(calendar: dict[str, Any], theme_name: str, username: str) -> str:
 
   <!-- Minimal Header -->
   <text x="{x0:.1f}" y="22" class="hud"><tspan class="hud-accent">▲</tspan> <tspan class="hud-bright">CONTRIBUTION INVADERS</tspan> · @{safe_user}</text>
-  <text x="{x0 + grid_w:.1f}" y="22" text-anchor="end" class="hud"><tspan class="hud-bright">{total_contributions}</tspan> CONTRIBUTIONS · <tspan class="hud-accent">{targets_count}</tspan> TARGETS</text>
+  <text x="{x0 + grid_w:.1f}" y="22" text-anchor="end" class="hud"><tspan class="hud-bright">{total_contributions}</tspan> COMMITS · <tspan class="hud-accent">{targets_count}</tspan> DAYS · <tspan class="hud-bright">{current_streak}D</tspan> STREAK · BEST {longest_streak}D</text>
 
   <!-- Month Labels -->
   <g>
