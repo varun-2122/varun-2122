@@ -21,7 +21,7 @@
 <p align="center">
   B.Tech IT student at <b>IIIT Bhopal (2024–2028)</b> & former <b>SWE Intern @ Beyond Innovation</b> targeting backend & SDE roles.<br/>
   Diving deep into <b>distributed systems, Go, and scalable system design</b> while serving as Event Executive at <b>Codame-CP</b>.<br/>
-  Currently building concurrent backends, real-time collaborative engines, and AI agent workflows.<br/>
+  Currently building high-concurrency Go backends, real-time 3D trajectory pipelines (<b>FlyDecode3D</b>), and full-stack systems.<br/>
   <b>Open to backend / SDE internships and engineering collaborations.</b>
 </p>
 
@@ -32,58 +32,30 @@
 <table width="100%">
   <tr>
     <td width="50%" valign="top">
-      <b><a href="<COLLABDOCS_REPO_URL>">CollabDocs</a></b><br/>
-      Real-time collaborative document editor powered by Operational Transformation.<br/><br/>
-      <code>ProseMirror</code> <code>Socket.io</code> <code>Node.js</code> <code>Express</code> <code>PostgreSQL</code> <code>Prisma</code><br/><br/>
-      ⭐ Conflict-free concurrent editing across live clients with <code>&lt;ADD_REAL_METRIC&gt;</code> sync latency
-    </td>
-    <td width="50%" valign="top">
-      <b><a href="<ORDER_MATCHING_REPO_URL>">Order Matching Engine (Go)</a></b><br/>
-      High-throughput limit order matching engine with WAL crash recovery and HTTP trading API.<br/><br/>
-      <code>Go</code> <code>WAL</code> <code>HTTP API</code> <code>Concurrency</code><br/><br/>
-      ⭐ Deterministic price-time matching &amp; WAL replay handling <code>&lt;ADD_REAL_METRIC&gt;</code> orders/sec
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
       <b><a href="https://github.com/varun-2122/flashcart">FlashCart</a></b> · <a href="https://flashcart-api-bob1.onrender.com">Live</a><br/>
       Production-grade Go e-commerce backend built with Clean Architecture, DDD, and async worker pools.<br/><br/>
-      <code>Go</code> <code>PostgreSQL</code> <code>Redis</code> <code>Docker</code> <code>Prometheus</code><br/><br/>
-      ⭐ Optimistic concurrency stock locking, Unit of Work transactions &amp; goroutine job pipeline
+      <code>Go</code> <code>PostgreSQL</code> <code>Redis</code> <code>Docker</code> <code>Prometheus</code> <code>OpenTelemetry</code><br/><br/>
+      ⭐ Optimistic concurrency stock locking, Unit of Work DB transactions &amp; goroutine worker pipeline
     </td>
     <td width="50%" valign="top">
       <b><a href="https://github.com/varun-2122/EventFlow">EventFlow</a></b> · <a href="https://event-booking-system-rosy.vercel.app">Live</a><br/>
-      Event booking platform preventing double-booking via optimistic concurrency and hold-expiry.<br/><br/>
+      Event booking platform preventing double-booking via optimistic concurrency and transactional hold-expiry.<br/><br/>
       <code>Next.js</code> <code>Node.js</code> <code>PostgreSQL</code> <code>SQLite</code> <code>JWT</code><br/><br/>
-      ⭐ 8-table schema, dual DB driver, ACID seat holds &amp; 15 REST endpoints with bcrypt + JWT auth
+      ⭐ 8-table schema with 8 query indexes, dual DB driver &amp; 15 REST endpoints with bcrypt + JWT auth
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <b><a href="https://github.com/varun-2122/InterviewHub">InterviewHub</a></b> · <a href="https://interviewhub-project.vercel.app/">Live</a><br/>
-      Full-stack live technical interview platform with video rooms, synced editor &amp; code runner.<br/><br/>
-      <code>Next.js 14</code> <code>TypeScript</code> <code>Convex</code> <code>Clerk</code> <code>Stream Video</code> <code>Piston</code><br/><br/>
-      ⭐ Collaborative Monaco editor with last-writer tracking, 4 tables &amp; 15 Convex queries/mutations
-    </td>
-    <td width="50%" valign="top">
-      <b><a href="<REVENUE_RECOVERY_REPO_URL>">Revenue Recovery Orchestrator</a></b><br/>
-      Automates failed-payment recovery with AI diagnosis, policy guardrails &amp; human approval gates.<br/><br/>
-      <code>FastAPI</code> <code>Next.js</code> <code>Python</code> <code>LLM Guardrails</code><br/><br/>
-      ⭐ Policy-enforced recovery workflow with <code>&lt;ADD_REAL_METRIC&gt;</code> recovery turnaround
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <b><a href="<REMI_REPO_URL>">ReMi</a></b><br/>
-      RAG-based autonomous research agent for multi-step retrieval and grounded synthesis.<br/><br/>
-      <code>Python</code> <code>LLM APIs</code> <code>RAG</code><br/><br/>
-      ⭐ Multi-hop retrieval pipeline achieving <code>&lt;ADD_REAL_METRIC&gt;</code> grounded synthesis accuracy
+      Full-stack live technical interview platform with video calls, synced Monaco editor &amp; code execution.<br/><br/>
+      <code>Next.js 14</code> <code>TypeScript</code> <code>Convex</code> <code>Clerk</code> <code>Stream Video</code> <code>Piston API</code><br/><br/>
+      ⭐ Last-writer echo suppression in Monaco, Svix webhook sync, 4 tables &amp; 15 Convex queries/mutations
     </td>
     <td width="50%" valign="top">
       <b><a href="https://github.com/varun-2122/FlyDecode3D">FlyDecode3D</a></b> · 🚧 <i>In Progress</i><br/>
       Live 3D fly trajectory reconstruction &amp; saccade analysis from velocity vectors over WebSockets.<br/><br/>
       <code>Python</code> <code>FastAPI</code> <code>WebSockets</code> <code>Next.js</code> <code>TypeScript</code> <code>Three.js</code><br/><br/>
-      ⭐ Trapezoidal integration with ZUPT drift control, adaptive MAD segmentation &amp; 3D viewer
+      ⭐ Trapezoidal integration with ZUPT drift control, adaptive MAD segmentation &amp; live 3D viewer
     </td>
   </tr>
 </table>
