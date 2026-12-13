@@ -18,46 +18,20 @@
 
 ```js
 const varun = {
-  role: "Backend & Full-Stack Engineer | Competitive Programmer",
-  education: "B.Tech IT (2024–2028) @ IIIT Bhopal",
-  experience: "Software Engineer Intern @ Beyond Innovation (May–Jul 2026)",
-  current_roles: {
-    backend: "Designing high-concurrency Go & Node.js backend systems",
-    fullstack: "Shipping real-time collaborative & event-driven web apps",
-    systems: "Building live 3D trajectory reconstruction pipelines (FlyDecode3D)",
-    problem_solving: "Strong focus on DSA, system design & algorithmic thinking",
+  sayHi: () => "Hey! I'm Varun — I build backends that don't fold under race conditions.",
+  campus: "B.Tech IT @ IIIT Bhopal ('28) · Event Exec @ Codame-CP",
+  lastSummer: "SWE Intern @ Beyond Innovation — profiled slow APIs & squashed prod sync bugs",
+  whatTurnsMyGears: {
+    concurrency: "Optimistic locking, ACID transactions & goroutine worker pools",
+    realTime: "WebSocket telemetry streams, collaborative editors & low-latency state sync",
+    algorithms: "1,000+ DSA problems deep — graphs, DP & competitive programming",
   },
-  expertise: {
-    backend_systems: [
-      "⚙️ Go (Clean Architecture, DDD, Goroutine Worker Pools)",
-      "🔐 Concurrency Control (Optimistic Locking, ACID Unit of Work)",
-      "🔌 REST APIs, WebSockets (Socket.io) & Serverless Convex",
-      "⚡ Caching, Auth & Observability (Redis, JWT, Prometheus, OTel)",
-    ],
-    fullstack_development: [
-      "💻 React.js, Next.js 14 & Tailwind CSS",
-      "🛠️ Node.js, Express.js & FastAPI",
-      "🎥 Real-Time Workspaces (Stream Video, Monaco, Clerk, Piston)",
-      "🗄️ PostgreSQL, MySQL, MongoDB, SQLite & Prisma ORM",
-    ],
-    cs_fundamentals: [
-      "📊 Data Structures & Algorithms (1,000+ Problems Solved)",
-      "🧠 Operating Systems, DBMS, OOP & Computer Networks",
-      "🌐 Distributed Systems Fundamentals",
-    ],
-    devops_tooling: [
-      "🐳 Docker & Multi-Stage Containers",
-      "🔄 CI/CD Pipelines (GitHub Actions)",
-      "📦 Git, GitHub & Postman",
-    ],
-  },
-  achievements: {
-    competitive: "Codeforces Expert (1609, top 12%) & LeetCode Knight (1857, top 6%)",
-    competitions: "Top 3.5% Flipkart Grid 8.0 · 23rd OPTIGO'26 · 5th Cognizance '25",
-    leadership: "Event Executive @ Codame-CP (5+ events, 1,000+ registrations w/ GFG)",
-  },
-  current_focus: "Building scalable Go backends, real-time systems & FAANG/MAANG prep",
-  availability: "Open to Backend / SDE Internships (Jan–Jun 2027 / Summer 2027)",
+  currentlyShipping: [
+    "🛸 FlyDecode3D — live 3D fly trajectory & saccade decoder over WebSockets",
+    "🛒 FlashCart — Clean Architecture Go engine built for flash-sale traffic",
+  ],
+  askMeAbout: ["Optimistic locking vs SELECT FOR UPDATE", "ZUPT drift control", "Unit of Work in Go"],
+  status: "Open to Backend / SDE Internships (Jan–Jun 2027 & Summer 2027) 🚀",
 };
 ```
 
@@ -189,12 +163,10 @@ const varun = {
 
 <h2 align="center">🏆 Achievements</h2>
 
-- ⚡ **Codeforces Expert** (max rating **1609**, top 12% globally) &amp; **LeetCode Knight** (peak rating **1857**, top 6% globally) — **1,000+** DSA problems solved
+- ⚡ **Codeforces Expert** (max rating **1609**, top 12% globally) &amp; **LeetCode Knight** (peak rating **1857**, top 6% globally) — **1,000+** DSA problems solved across LeetCode, CodeChef, Codeforces &amp; GFG
 - 🚀 **Top 3.5%** among **500,000+** participants — **Flipkart Grid 8.0**
 - 🥇 **23rd** among **1,200+** participants from **20+ IIITs** — **OPTIGO'26**
-- 💻 **5th Rank** — **Snap Syntax** Web Dev competition, **Cognizance 2025** (IIT Roorkee)
-- 🛡️ **Institutional Nominee** — **Smart India Hackathon 2024** (real-time gunshot detection system)
-- 🤝 **Event Executive, Codame-CP (IIIT Bhopal)** — organized 5+ events &amp; nationwide GeeksforGeeks contest (**1,000+** registrations across 10+ institutions)
+- 🤝 **Event Executive, Codame-CP (DSA Club, IIIT Bhopal)** — organized 5+ events (100+ participants each), co-organized a 500+ student technical seminar &amp; led a nationwide GeeksforGeeks contest across 10+ institutions (**1,000+** registrations)
 
 ---
 
