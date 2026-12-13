@@ -1,0 +1,490 @@
+#!/usr/bin/env python3
+"""
+Generate pure SVG + CSS animated Rocket-Fire contribution graph visualizations
+(dark and light themes) from GitHub GraphQL contribution data.
+
+No JavaScript is emitted so GitHub's SVG sanitizer preserves all animations.
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+GRAPHQL_QUERY = """
+query($login: String!) {
+  user(login: $login) {
+    contributionsCollection {
+      contributionCalendar {
+        totalContributions
+        weeks {
+          contributionDays {
+            contributionCount
+            contributionLevel
+            date
+            weekday
+          }
+        }
+      }
+    }
+  }
+}
+"""
+
+THEMES: dict[str, dict[str, Any]] = {
+    "dark": {
+        "empty_fill": "#161b22",
+        "empty_stroke": "#21262d",
+        "levels": {
+            "FIRST_QUARTILE": "#0e4429",
+            "SECOND_QUARTILE": "#006d32",
+            "THIRD_QUARTILE": "#26a641",
+            "FOURTH_QUARTILE": "#39d353",
+        },
+        "hud_text": "#8b949e",
+        "hud_accent": "#58a6ff",
+        "star_color": "#30363d",
+        "rail": "#30363d",
+        "rocket_body": "#e6edf3",
+        "rocket_shade": "#8b949e",
+        "rocket_nose": "#58a6ff",
+        "rocket_wing": "#f78166",
+        "rocket_cockpit": "#79c0ff",
+        "flame_outer": "#ff7b72",
+        "flame_inner": "#ffd33d",
+        "bullet_glow": "#ff7b72",
+        "bullet_core": "#ffd33d",
+        "bullet_tip": "#ffffff",
+        "exp_ring": "#58a6ff",
+        "exp_sparks": "#ffa657",
+        "exp_flash": "#ffffff",
+    },
+    "light": {
+        "empty_fill": "#ebedf0",
+        "empty_stroke": "#d0d7de",
+        "levels": {
+            "FIRST_QUARTILE": "#9be9a8",
+            "SECOND_QUARTILE": "#40c463",
+            "THIRD_QUARTILE": "#30a14e",
+            "FOURTH_QUARTILE": "#216e39",
+        },
+        "hud_text": "#57606a",
+        "hud_accent": "#0969da",
+        "star_color": "#d0d7de",
+        "rail": "#d0d7de",
+        "rocket_body": "#24292f",
+        "rocket_shade": "#57606a",
+        "rocket_nose": "#0969da",
+        "rocket_wing": "#cf222e",
+        "rocket_cockpit": "#54aeff",
+        "flame_outer": "#fb8500",
+        "flame_inner": "#ffb703",
+        "bullet_glow": "#fb8500",
+        "bullet_core": "#ffb703",
+        "bullet_tip": "#ffffff",
+        "exp_ring": "#0969da",
+        "exp_sparks": "#fb8500",
+        "exp_flash": "#ffffff",
+    },
+}
+
+
+def fetch_calendar(username: str, token: str) -> dict[str, Any]:
+    """Fetch contribution calendar from GitHub GraphQL API."""
+    payload = json.dumps({"query": GRAPHQL_QUERY, "variables": {"login": username}}).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "User-Agent": "contribution-rocket-generator",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"GitHub GraphQL error {exc.code}: {detail}") from exc
+
+    if "errors" in data:
+        raise RuntimeError(f"GraphQL returned errors: {data['errors']}")
+
+    user_node = data.get("data", {}).get("user")
+    if not user_node:
+        raise RuntimeError(f"User '{username}' not found in GraphQL response")
+
+    return user_node["contributionsCollection"]["contributionCalendar"]
+
+
+def fmt_pct(t: float, total: float) -> str:
+    pct = max(0.0, min(100.0, (t / total) * 100.0))
+    return f"{pct:.3f}%"
+
+
+def build_timeline(weeks: list[dict[str, Any]], x0: float, y0: float, cell: float, pitch: float, rocket_y: float):
+    """Simulate rocket horizontal traversal and bottom-to-top column shooting."""
+    rocket_tip_y = rocket_y - 16.0
+    bullet_speed = 720.0  # px / sec
+    fire_cadence = 0.11   # sec between shots in a column
+
+    def col_cx(col_idx: int) -> float:
+        return x0 + col_idx * pitch + cell / 2.0
+
+    def row_cy(row_idx: int) -> float:
+        return y0 + row_idx * pitch + cell / 2.0
+
+    active_cols: list[tuple[int, list[dict[str, Any]]]] = []
+    for col_idx, week in enumerate(weeks):
+        days = sorted(
+            (d for d in week.get("contributionDays", []) if d.get("contributionCount", 0) > 0),
+            key=lambda d: d.get("weekday", 0),
+            reverse=True,  # bottom-most invader first
+        )
+        if days:
+            active_cols.append((col_idx, days))
+
+    if not active_cols:
+        # Fallback patrol timeline when a profile has zero contributions
+        mid_x = col_cx(max(0, len(weeks) // 2))
+        left_x = col_cx(2)
+        right_x = col_cx(max(3, len(weeks) - 3))
+        total_t = 12.0
+        keyframes = [
+            (0.0, mid_x),
+            (3.0, left_x),
+            (9.0, right_x),
+            (12.0, mid_x),
+        ]
+        return keyframes, [], total_t
+
+    start_col = active_cols[0][0]
+    start_x = col_cx(start_col)
+    current_col = start_col
+    current_x = start_x
+    t = 0.25
+
+    rocket_kf: list[tuple[float, float]] = [(0.0, start_x), (t, start_x)]
+    shots: list[dict[str, Any]] = []
+    max_hit = t
+
+    for col_idx, days in active_cols:
+        target_x = col_cx(col_idx)
+        if col_idx != current_col:
+            dt_move = min(0.42, 0.08 + abs(col_idx - current_col) * 0.032)
+            t += dt_move
+            rocket_kf.append((t, target_x))
+            current_col = col_idx
+            current_x = target_x
+
+        t += 0.03
+        col_last_hit = t
+        for day in days:
+            row_idx = int(day["weekday"])
+            cy = row_cy(row_idx)
+            flight = max(0.06, (rocket_tip_y - cy) / bullet_speed)
+            t_fire = t
+            t_hit = t_fire + flight
+            col_last_hit = max(col_last_hit, t_hit)
+            max_hit = max(max_hit, t_hit)
+            shots.append({
+                "id": len(shots),
+                "col": col_idx,
+                "row": row_idx,
+                "cx": target_x,
+                "cy": cy,
+                "y_start": rocket_tip_y,
+                "t_fire": t_fire,
+                "t_hit": t_hit,
+                "level": day.get("contributionLevel", "FIRST_QUARTILE"),
+                "count": day.get("contributionCount", 0),
+                "date": day.get("date", ""),
+            })
+            t += fire_cadence
+
+        t = max(t, col_last_hit + 0.04)
+        rocket_kf.append((t, target_x))
+
+    t_clear = max(t + 0.2, max_hit + 0.65)
+    rocket_kf.append((t_clear, current_x))
+    t_return = t_clear + 0.85
+    rocket_kf.append((t_return, start_x))
+    total_t = t_return + 0.55
+    rocket_kf.append((total_t, start_x))
+
+    return rocket_kf, shots, total_t
+
+
+def render_svg(calendar: dict[str, Any], theme_name: str, username: str) -> str:
+    """Render the self-contained animated SVG string."""
+    theme = THEMES[theme_name]
+    weeks = calendar.get("weeks", [])
+    total_contributions = calendar.get("totalContributions", 0)
+    num_weeks = max(1, len(weeks))
+
+    width = 880
+    height = 216
+    cell = 12.0
+    gap = 3.0
+    pitch = cell + gap
+    grid_w = num_weeks * pitch - gap
+    x0 = (width - grid_w) / 2.0
+    y0 = 32.0
+    rocket_y = 176.0
+    rail_y = 200.0
+
+    rocket_kf, shots, total_t = build_timeline(weeks, x0, y0, cell, pitch, rocket_y)
+
+    # Compute respawn window after all shots clear
+    last_hit = max((s["t_hit"] for s in shots), default=total_t * 0.8)
+    respawn_start = min(total_t - 0.5, last_hit + 0.55)
+    respawn_end = total_t - 0.08
+    respawn_start_pct = fmt_pct(respawn_start, total_t)
+    respawn_end_pct = fmt_pct(respawn_end, total_t)
+    exp_peak_pct = fmt_pct(0.06, total_t)
+    exp_end_pct = fmt_pct(0.38, total_t)
+    safe_user = html.escape(username)
+
+    css_lines: list[str] = [
+        f".hud {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; letter-spacing: 0.6px; fill: {theme['hud_text']}; }}",
+        f".hud-accent {{ fill: {theme['hud_accent']}; font-weight: 700; }}",
+        f".rocket {{ animation: rocket-move {total_t:.3f}s linear infinite; }}",
+        ".thruster { animation: flame-flicker 0.16s ease-in-out infinite alternate; }",
+        f".exp {{ opacity: 0; animation: explode {total_t:.3f}s linear infinite; }}",
+        "@keyframes flame-flicker { 0% { transform: scaleY(0.82) scaleX(0.92); opacity: 0.85; } 100% { transform: scaleY(1.18) scaleX(1.06); opacity: 1; } }",
+        "@keyframes explode {",
+        "  0% { opacity: 0; transform: scale(0.25); }",
+        f"  {exp_peak_pct} {{ opacity: 1; transform: scale(0.95); }}",
+        f"  {exp_end_pct} {{ opacity: 0; transform: scale(2.15); }}",
+        "  100% { opacity: 0; transform: scale(2.15); }",
+        "}",
+    ]
+
+    # Rocket horizontal motion keyframes
+    rocket_stops = []
+    seen_pct = set()
+    for kt, kx in rocket_kf:
+        p = fmt_pct(kt, total_t)
+        if p in seen_pct:
+            continue
+        seen_pct.add(p)
+        rocket_stops.append(f"  {p} {{ transform: translateX({kx:.2f}px); }}")
+    css_lines.append("@keyframes rocket-move {\n" + "\n".join(rocket_stops) + "\n}")
+
+    # Per-target destruction + wave respawn keyframes
+    for s in shots:
+        sid = s["id"]
+        hit_t = s["t_hit"]
+        pre_pct = fmt_pct(max(0.0, hit_t - 0.015), total_t)
+        hit_pct = fmt_pct(hit_t + 0.03, total_t)
+        css_lines.append(
+            f".t{sid} {{ animation: d{sid} {total_t:.3f}s linear infinite; }}\n"
+            f"@keyframes d{sid} {{ 0%,{pre_pct} {{ opacity: 1; transform: scale(1); }} "
+            f"{hit_pct},{respawn_start_pct} {{ opacity: 0; transform: scale(0.35); }} "
+            f"{respawn_end_pct},100% {{ opacity: 1; transform: scale(1); }} }}"
+        )
+
+    # Pooled fireballs (10 reusable slots avoid CSS bloat and keyframe overlap)
+    pool_size = 10
+    bullet_pools: list[list[dict[str, Any]]] = [[] for _ in range(pool_size)]
+    for idx, s in enumerate(shots):
+        bullet_pools[idx % pool_size].append(s)
+
+    bullet_elements: list[str] = []
+    for b_idx, pool_shots in enumerate(bullet_pools):
+        if not pool_shots:
+            continue
+        stops: list[tuple[float, str]] = [(0.0, f"opacity: 0; transform: translate({pool_shots[0]['cx']:.2f}px, {pool_shots[0]['y_start']:.2f}px);")]
+        for s in pool_shots:
+            t_prep = max(0.002, s["t_fire"] - 0.018)
+            t_fire = s["t_fire"]
+            t_hit = s["t_hit"]
+            t_end = min(total_t - 0.002, t_hit + 0.018)
+            cx_s = f"{s['cx']:.2f}px"
+            ys_s = f"{s['y_start']:.2f}px"
+            ye_s = f"{s['cy']:.2f}px"
+            stops.append((t_prep, f"opacity: 0; transform: translate({cx_s}, {ys_s});"))
+            stops.append((t_fire, f"opacity: 1; transform: translate({cx_s}, {ys_s});"))
+            stops.append((t_hit, f"opacity: 1; transform: translate({cx_s}, {ye_s});"))
+            stops.append((t_end, f"opacity: 0; transform: translate({cx_s}, {ye_s});"))
+        stops.append((total_t, f"opacity: 0; transform: translate({pool_shots[-1]['cx']:.2f}px, {pool_shots[-1]['y_start']:.2f}px);"))
+
+        kf_lines = []
+        used_p: set[str] = set()
+        for st_t, st_css in stops:
+            p_str = fmt_pct(st_t, total_t)
+            if p_str in used_p:
+                continue
+            used_p.add(p_str)
+            kf_lines.append(f"  {p_str} {{ {st_css} }}")
+        css_lines.append(f".b{b_idx} {{ opacity: 0; animation: bmove{b_idx} {total_t:.3f}s linear infinite; }}")
+        css_lines.append("@keyframes bmove" + str(b_idx) + " {\n" + "\n".join(kf_lines) + "\n}")
+
+        bullet_elements.append(
+            f'<g class="b{b_idx}">'
+            f'<circle cx="0" cy="0" r="6" fill="{theme["bullet_glow"]}" opacity="0.32"/>'
+            f'<rect x="-2.2" y="-7" width="4.4" height="12" rx="2.2" fill="{theme["bullet_core"]}"/>'
+            f'<circle cx="0" cy="-4.5" r="1.8" fill="{theme["bullet_tip"]}"/>'
+            f"</g>"
+        )
+
+    # Background stars (deterministic positions)
+    stars = [
+        (68, 152, 1.1), (146, 165, 0.9), (238, 148, 1.2), (344, 162, 0.9),
+        (456, 150, 1.1), (562, 164, 1.0), (674, 149, 1.2), (788, 160, 0.9),
+        (110, 188, 0.9), (295, 184, 1.0), (508, 186, 0.9), (722, 185, 1.1),
+    ]
+    star_svg = "\n    ".join(
+        f'<circle cx="{sx}" cy="{sy}" r="{sr}" fill="{theme["star_color"]}" opacity="0.7"/>'
+        for sx, sy, sr in stars
+    )
+
+    # Empty grid base slots (all days across all weeks)
+    empty_rects: list[str] = []
+    for col_idx, week in enumerate(weeks):
+        for day in week.get("contributionDays", []):
+            row_idx = int(day["weekday"])
+            rx = x0 + col_idx * pitch
+            ry = y0 + row_idx * pitch
+            empty_rects.append(
+                f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{cell:.0f}" height="{cell:.0f}" '
+                f'rx="2.5" fill="{theme["empty_fill"]}" stroke="{theme["empty_stroke"]}" stroke-width="0.6"/>'
+            )
+
+    # Active invader cells + explosion overlays
+    target_groups: list[str] = []
+    explosion_groups: list[str] = []
+    for s in shots:
+        sid = s["id"]
+        cx = s["cx"]
+        cy = s["cy"]
+        fill = theme["levels"].get(s["level"], theme["levels"]["FIRST_QUARTILE"])
+        half = cell / 2.0
+        target_groups.append(
+            f'<g transform="translate({cx:.2f}, {cy:.2f})">'
+            f'<rect class="t{sid}" x="-{half:.1f}" y="-{half:.1f}" width="{cell:.0f}" height="{cell:.0f}" '
+            f'rx="2.5" fill="{fill}"/>'
+            f"</g>"
+        )
+        delay = s["t_hit"]
+        explosion_groups.append(
+            f'<g transform="translate({cx:.2f}, {cy:.2f})">'
+            f'<g class="exp" style="animation-delay: {delay:.3f}s;">'
+            f'<circle cx="0" cy="0" r="6" fill="none" stroke="{theme["exp_ring"]}" stroke-width="1.4"/>'
+            f'<rect x="-4" y="-4" width="8" height="8" rx="2" fill="{theme["exp_flash"]}" opacity="0.85"/>'
+            f'<path d="M-5,-5 L-7.5,-7.5 M5,-5 L7.5,-7.5 M-5,5 L-7.5,7.5 M5,5 L7.5,7.5 M0,-6 L0,-9 M0,6 L0,9" '
+            f'stroke="{theme["exp_sparks"]}" stroke-width="1.6" stroke-linecap="round"/>'
+            f"</g></g>"
+        )
+
+    style_block = "\n    ".join(css_lines)
+    targets_count = len(shots)
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" role="img" aria-label="Contribution Rocket Invaders for {safe_user}">
+  <title>Contribution Rocket Invaders - {safe_user}</title>
+  <style>
+    {style_block}
+  </style>
+
+  <!-- HUD Header -->
+  <text x="{x0:.1f}" y="18" class="hud"><tspan class="hud-accent">▲</tspan> CONTRIBUTION INVADERS · @{safe_user}</text>
+  <text x="{x0 + grid_w:.1f}" y="18" text-anchor="end" class="hud">{total_contributions} CONTRIBUTIONS · {targets_count} TARGETS</text>
+
+  <!-- Starfield & Launch Rail -->
+  <g>
+    {star_svg}
+    <line x1="{x0:.1f}" y1="{rail_y:.1f}" x2="{x0 + grid_w:.1f}" y2="{rail_y:.1f}" stroke="{theme['rail']}" stroke-width="1" stroke-dasharray="4 4"/>
+  </g>
+
+  <!-- Base Contribution Grid -->
+  <g>
+    {"".join(empty_rects)}
+  </g>
+
+  <!-- Active Contribution Targets -->
+  <g>
+    {"".join(target_groups)}
+  </g>
+
+  <!-- Fireballs -->
+  <g>
+    {"".join(bullet_elements)}
+  </g>
+
+  <!-- Explosions -->
+  <g>
+    {"".join(explosion_groups)}
+  </g>
+
+  <!-- Rocket Ship -->
+  <g transform="translate(0, {rocket_y:.1f})">
+    <g class="rocket">
+      <!-- Thruster Flame -->
+      <g transform="translate(0, 10)">
+        <g class="thruster">
+          <polygon points="-4,0 4,0 0,13" fill="{theme['flame_outer']}"/>
+          <polygon points="-2,0 2,0 0,8" fill="{theme['flame_inner']}"/>
+        </g>
+      </g>
+      <!-- Wings -->
+      <polygon points="-12,9 -5,-2 -5,8" fill="{theme['rocket_wing']}"/>
+      <polygon points="12,9 5,-2 5,8" fill="{theme['rocket_wing']}"/>
+      <!-- Fuselage -->
+      <path d="M0,-17 C4,-11 6,-4 6,8 L-6,8 C-6,-4 -4,-11 0,-17 Z" fill="{theme['rocket_body']}"/>
+      <!-- Nose Tip & Cannon -->
+      <path d="M0,-17 C2.5,-13 4,-9 4.5,-6 L-4.5,-6 C-4,-9 -2.5,-13 0,-17 Z" fill="{theme['rocket_nose']}"/>
+      <!-- Cockpit -->
+      <circle cx="0" cy="-1.5" r="2.5" fill="{theme['rocket_cockpit']}"/>
+      <!-- Engine Nozzle -->
+      <rect x="-4" y="8" width="8" height="2.5" rx="1" fill="{theme['rocket_shade']}"/>
+    </g>
+  </g>
+</svg>
+"""
+    return svg
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Generate animated Contribution Rocket SVGs.")
+    parser.add_argument("--username", default=os.environ.get("GITHUB_USERNAME", "varun-2122"))
+    parser.add_argument("--out-dir", default="dist")
+    parser.add_argument("--sample-json", help="Optional local JSON file (for offline testing)")
+    args = parser.parse_args()
+
+    if args.sample_json:
+        raw = json.loads(Path(args.sample_json).read_text(encoding="utf-8"))
+        if "calendar_data" in raw:
+            calendar = raw["calendar_data"]["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+        elif "data" in raw:
+            calendar = raw["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+        else:
+            calendar = raw
+    else:
+        token = os.environ.get("GITHUB_TOKEN")
+        if not token:
+            print("Error: GITHUB_TOKEN environment variable is required.", file=sys.stderr)
+            return 1
+        calendar = fetch_calendar(args.username, token)
+
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    for theme_name in ("dark", "light"):
+        svg_content = render_svg(calendar, theme_name, args.username)
+        out_path = out_dir / f"rocket-{theme_name}.svg"
+        out_path.write_text(svg_content, encoding="utf-8")
+        print(f"Generated {out_path} ({len(svg_content)} bytes)")
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
