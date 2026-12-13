@@ -10,8 +10,6 @@
 [![Codeforces](https://img.shields.io/badge/Codeforces-1F8ACB?style=for-the-badge&logo=codeforces&logoColor=white)](<CODEFORCES_URL>)
 [![LeetCode](https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](<LEETCODE_URL>)
 
-![Profile Views](https://komarev.com/ghpvc/?username=varun-2122&style=for-the-badge&color=58a6ff&labelColor=0d1117)
-
 </div>
 
 ---
@@ -23,45 +21,6 @@
   Diving deep into <b>distributed systems, Go, and scalable system design</b> while serving as Event Executive at <b>Codame-CP</b>.<br/>
   Currently building high-concurrency Go backends, real-time 3D trajectory pipelines (<b>FlyDecode3D</b>), and full-stack systems.<br/>
   <b>Open to backend / SDE internships and engineering collaborations.</b>
-</p>
-
----
-
-<h2 align="center">🚀 Featured Projects</h2>
-
-<table width="100%">
-  <tr>
-    <td width="50%" valign="top">
-      <b><a href="https://github.com/varun-2122/flashcart">FlashCart</a></b> · <a href="https://flashcart-api-bob1.onrender.com">Live</a><br/>
-      Production-grade Go e-commerce backend built with Clean Architecture, DDD, and async worker pools.<br/><br/>
-      <code>Go</code> <code>PostgreSQL</code> <code>Redis</code> <code>Docker</code> <code>Prometheus</code> <code>OpenTelemetry</code><br/><br/>
-      ⭐ Optimistic concurrency stock locking, Unit of Work DB transactions &amp; goroutine worker pipeline
-    </td>
-    <td width="50%" valign="top">
-      <b><a href="https://github.com/varun-2122/EventFlow">EventFlow</a></b> · <a href="https://event-booking-system-rosy.vercel.app">Live</a><br/>
-      Event booking platform preventing double-booking via optimistic concurrency and transactional hold-expiry.<br/><br/>
-      <code>Next.js</code> <code>Node.js</code> <code>PostgreSQL</code> <code>SQLite</code> <code>JWT</code><br/><br/>
-      ⭐ 8-table schema with 8 query indexes, dual DB driver &amp; 15 REST endpoints with bcrypt + JWT auth
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <b><a href="https://github.com/varun-2122/InterviewHub">InterviewHub</a></b> · <a href="https://interviewhub-project.vercel.app/">Live</a><br/>
-      Full-stack live technical interview platform with video calls, synced Monaco editor &amp; code execution.<br/><br/>
-      <code>Next.js 14</code> <code>TypeScript</code> <code>Convex</code> <code>Clerk</code> <code>Stream Video</code> <code>Piston API</code><br/><br/>
-      ⭐ Last-writer echo suppression in Monaco, Svix webhook sync, 4 tables &amp; 15 Convex queries/mutations
-    </td>
-    <td width="50%" valign="top">
-      <b><a href="https://github.com/varun-2122/FlyDecode3D">FlyDecode3D</a></b> · 🚧 <i>In Progress</i><br/>
-      Live 3D fly trajectory reconstruction &amp; saccade analysis from velocity vectors over WebSockets.<br/><br/>
-      <code>Python</code> <code>FastAPI</code> <code>WebSockets</code> <code>Next.js</code> <code>TypeScript</code> <code>Three.js</code><br/><br/>
-      ⭐ Trapezoidal integration with ZUPT drift control, adaptive MAD segmentation &amp; live 3D viewer
-    </td>
-  </tr>
-</table>
-
-<p align="center">
-  <a href="https://github.com/varun-2122?tab=repositories"><b>View all repositories →</b></a>
 </p>
 
 ---
@@ -110,6 +69,45 @@
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 
 </div>
+
+---
+
+<h2 align="center">🚀 Featured Projects</h2>
+
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <b><a href="https://github.com/varun-2122/flashcart">FlashCart</a></b> · <a href="https://flashcart-api-bob1.onrender.com">Live</a><br/>
+      Production-grade Go e-commerce backend built with Clean Architecture, DDD, and async worker pools.<br/><br/>
+      <code>Go</code> <code>PostgreSQL</code> <code>Redis</code> <code>Docker</code> <code>Prometheus</code> <code>OpenTelemetry</code><br/><br/>
+      ⭐ Optimistic concurrency stock locking, Unit of Work DB transactions &amp; goroutine worker pipeline
+    </td>
+    <td width="50%" valign="top">
+      <b><a href="https://github.com/varun-2122/EventFlow">EventFlow</a></b> · <a href="https://event-booking-system-rosy.vercel.app">Live</a><br/>
+      Event booking platform preventing double-booking via optimistic concurrency and transactional hold-expiry.<br/><br/>
+      <code>Next.js</code> <code>Node.js</code> <code>PostgreSQL</code> <code>SQLite</code> <code>JWT</code><br/><br/>
+      ⭐ 8-table schema with 8 query indexes, dual DB driver &amp; 15 REST endpoints with bcrypt + JWT auth
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <b><a href="https://github.com/varun-2122/InterviewHub">InterviewHub</a></b> · <a href="https://interviewhub-project.vercel.app/">Live</a><br/>
+      Full-stack live technical interview platform with video calls, synced Monaco editor &amp; code execution.<br/><br/>
+      <code>Next.js 14</code> <code>TypeScript</code> <code>Convex</code> <code>Clerk</code> <code>Stream Video</code> <code>Piston API</code><br/><br/>
+      ⭐ Last-writer echo suppression in Monaco, Svix webhook sync, 4 tables &amp; 15 Convex queries/mutations
+    </td>
+    <td width="50%" valign="top">
+      <b><a href="https://github.com/varun-2122/FlyDecode3D">FlyDecode3D</a></b> · 🚧 <i>In Progress</i><br/>
+      Live 3D fly trajectory reconstruction &amp; saccade analysis from velocity vectors over WebSockets.<br/><br/>
+      <code>Python</code> <code>FastAPI</code> <code>WebSockets</code> <code>Next.js</code> <code>TypeScript</code> <code>Three.js</code><br/><br/>
+      ⭐ Trapezoidal integration with ZUPT drift control, adaptive MAD segmentation &amp; live 3D viewer
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <a href="https://github.com/varun-2122?tab=repositories"><b>View all repositories →</b></a>
+</p>
 
 ---
 
