@@ -14,14 +14,52 @@
 
 ---
 
-<h2 align="center">👨‍💻 Overview</h2>
+<h2 align="center">👨‍💻 About Me</h2>
 
-<p align="center">
-  B.Tech IT student at <b>IIIT Bhopal (2024–2028)</b> &amp; former <b>SWE Intern @ Beyond Innovation</b> targeting backend &amp; SDE roles.<br/>
-  Diving deep into <b>distributed systems, Go, and scalable system design</b> while serving as Event Executive at <b>Codame-CP</b>.<br/>
-  Currently building high-concurrency Go backends, real-time 3D trajectory pipelines (<b>FlyDecode3D</b>), and full-stack systems.<br/>
-  <b>Open to backend / SDE internships (Jan–Jun 2027 / Summer 2027) &amp; engineering collaborations.</b>
-</p>
+```js
+const varun = {
+  role: "Backend & Full-Stack Engineer | Competitive Programmer",
+  education: "B.Tech IT (2024–2028) @ IIIT Bhopal",
+  experience: "Software Engineer Intern @ Beyond Innovation (May–Jul 2026)",
+  current_roles: {
+    backend: "Designing high-concurrency Go & Node.js backend systems",
+    fullstack: "Shipping real-time collaborative & event-driven web apps",
+    systems: "Building live 3D trajectory reconstruction pipelines (FlyDecode3D)",
+    problem_solving: "Strong focus on DSA, system design & algorithmic thinking",
+  },
+  expertise: {
+    backend_systems: [
+      "⚙️ Go (Clean Architecture, DDD, Goroutine Worker Pools)",
+      "🔐 Concurrency Control (Optimistic Locking, ACID Unit of Work)",
+      "🔌 REST APIs, WebSockets (Socket.io) & Serverless Convex",
+      "⚡ Caching, Auth & Observability (Redis, JWT, Prometheus, OTel)",
+    ],
+    fullstack_development: [
+      "💻 React.js, Next.js 14 & Tailwind CSS",
+      "🛠️ Node.js, Express.js & FastAPI",
+      "🎥 Real-Time Workspaces (Stream Video, Monaco, Clerk, Piston)",
+      "🗄️ PostgreSQL, MySQL, MongoDB, SQLite & Prisma ORM",
+    ],
+    cs_fundamentals: [
+      "📊 Data Structures & Algorithms (1,000+ Problems Solved)",
+      "🧠 Operating Systems, DBMS, OOP & Computer Networks",
+      "🌐 Distributed Systems Fundamentals",
+    ],
+    devops_tooling: [
+      "🐳 Docker & Multi-Stage Containers",
+      "🔄 CI/CD Pipelines (GitHub Actions)",
+      "📦 Git, GitHub & Postman",
+    ],
+  },
+  achievements: {
+    competitive: "Codeforces Expert (1609, top 12%) & LeetCode Knight (1857, top 6%)",
+    competitions: "Top 3.5% Flipkart Grid 8.0 · 23rd OPTIGO'26 · 5th Cognizance '25",
+    leadership: "Event Executive @ Codame-CP (5+ events, 1,000+ registrations w/ GFG)",
+  },
+  current_focus: "Building scalable Go backends, real-time systems & FAANG/MAANG prep",
+  availability: "Open to Backend / SDE Internships (Jan–Jun 2027 / Summer 2027)",
+};
+```
 
 ---
 
@@ -29,40 +67,46 @@
 
 <div align="center">
 
-**Languages**
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=sqlite&logoColor=white)
+<h3>Languages</h3>
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++" />
+  <img src="https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQL" />
+</p>
 
-**Backend & Systems**
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
-![Socket.io](https://img.shields.io/badge/Socket.io-010101?style=for-the-badge&logo=socketdotio&logoColor=white)
-![Convex](https://img.shields.io/badge/Convex-F37324?style=for-the-badge&logo=convex&logoColor=white)
-![REST APIs](https://img.shields.io/badge/REST_APIs-58A6FF?style=for-the-badge&logo=postman&logoColor=white)
+<h3>Backend &amp; Systems</h3>
+<p>
+  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white" alt="Redis" />
+  <img src="https://img.shields.io/badge/Socket.io-010101?style=for-the-badge&logo=socketdotio&logoColor=white" alt="Socket.io" />
+  <img src="https://img.shields.io/badge/Convex-F37324?style=for-the-badge&logo=convex&logoColor=white" alt="Convex" />
+</p>
 
-**Frontend**
-![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+<h3>Full-Stack &amp; Frontend</h3>
+<p>
+  <img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma" />
+</p>
 
-**Databases**
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)
-
-**Tools & DevOps**
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
+<h3>Databases, DevOps &amp; Observability</h3>
+<p>
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
+  <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+  <img src="https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white" alt="Prometheus" />
+  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
+  <img src="https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white" alt="Postman" />
+</p>
 
 </div>
 
@@ -73,30 +117,54 @@
 <table width="100%">
   <tr>
     <td width="50%" valign="top">
-      <b><a href="https://github.com/varun-2122/flashcart">FlashCart</a></b> · <a href="https://flashcart-api-bob1.onrender.com">Live</a><br/>
-      Production-grade Go e-commerce backend built with Clean Architecture, DDD, and async worker pools.<br/><br/>
-      <code>Go</code> <code>PostgreSQL</code> <code>Redis</code> <code>Docker</code> <code>Prometheus</code> <code>OpenTelemetry</code><br/><br/>
-      ⭐ Optimistic concurrency stock locking, Unit of Work DB transactions &amp; goroutine worker pipeline
+      <h3>🛒 <a href="https://github.com/varun-2122/flashcart">FlashCart — Production E-Commerce Backend</a></h3>
+      <p><b>High-Concurrency Go Backend (Clean Architecture &amp; DDD)</b></p>
+      <ul>
+        <li>🔒 <b>Optimistic Locking:</b> Version-checked <code>UPDATE</code> stock reservation preventing overselling under concurrent flash sales</li>
+        <li>🔄 <b>Unit of Work:</b> Atomic PostgreSQL <code>pgxpool</code> transactions across inventory, orders &amp; carts</li>
+        <li>⚡ <b>Async Worker Pool:</b> Buffered Go channels (<code>chan Job</code>) offloading notification &amp; invoice jobs</li>
+        <li>🛡️ <b>Resilient Middleware:</b> Request ID propagation, panic recovery, 5s deadlines &amp; JWT RBAC</li>
+        <li>📊 <b>Observability:</b> Structured <code>log/slog</code> JSON logging, Prometheus <code>/metrics</code>, Grafana &amp; OpenTelemetry</li>
+      </ul>
+      <p><b>Tech:</b> Go 1.24+, PostgreSQL (<code>pgx</code>), Redis 7, JWT, Docker, Prometheus · <a href="https://github.com/varun-2122/flashcart">GitHub</a> · <a href="https://flashcart-api-bob1.onrender.com">Live API</a></p>
     </td>
     <td width="50%" valign="top">
-      <b><a href="https://github.com/varun-2122/EventFlow">EventFlow</a></b> · <a href="https://event-booking-system-rosy.vercel.app">Live</a><br/>
-      Event booking platform preventing double-booking via optimistic concurrency and transactional hold-expiry.<br/><br/>
-      <code>Next.js</code> <code>Node.js</code> <code>PostgreSQL</code> <code>SQLite</code> <code>JWT</code><br/><br/>
-      ⭐ 8-table schema with 8 query indexes, dual DB driver &amp; 15 REST endpoints with bcrypt + JWT auth
+      <h3>🎟️ <a href="https://github.com/varun-2122/EventFlow">EventFlow — Event Booking Platform</a></h3>
+      <p><b>Race-Free Seat Reservation &amp; Ticketing System</b></p>
+      <ul>
+        <li>🔒 <b>Concurrency Control:</b> Optimistic <code>version</code> checks inside ACID transactions preventing double-booking</li>
+        <li>⏳ <b>Hold Expiry:</b> Transactional cleanup returning stale <code>PENDING</code> seat locks back to inventory</li>
+        <li>🗄️ <b>Dual-Driver Schema:</b> 8-table relational model with cascading FKs &amp; 8 query indexes (PostgreSQL + SQLite)</li>
+        <li>🔌 <b>15 REST Endpoints:</b> Full booking lifecycle (lock, pay, cancel), venue management &amp; admin analytics</li>
+        <li>🛡️ <b>Auth &amp; Security:</b> Stateless JWT authentication with <code>bcrypt</code> hashing &amp; role controls</li>
+      </ul>
+      <p><b>Tech:</b> Next.js, Node.js, PostgreSQL, SQLite, JWT, bcrypt · <a href="https://github.com/varun-2122/EventFlow">GitHub</a> · <a href="https://event-booking-system-rosy.vercel.app">Live Demo</a></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <b><a href="https://github.com/varun-2122/InterviewHub">InterviewHub</a></b> · <a href="https://interviewhub-project.vercel.app/">Live</a><br/>
-      Full-stack live technical interview platform with video calls, synced Monaco editor &amp; code execution.<br/><br/>
-      <code>Next.js 14</code> <code>TypeScript</code> <code>Convex</code> <code>Clerk</code> <code>Stream Video</code> <code>Piston API</code><br/><br/>
-      ⭐ Last-writer echo suppression in Monaco, Svix webhook sync, 4 tables &amp; 15 Convex queries/mutations
+      <h3>💻 <a href="https://github.com/varun-2122/InterviewHub">InterviewHub — Live Technical Interview Platform</a></h3>
+      <p><b>Two-Sided Real-Time Coding &amp; Video Workspace</b></p>
+      <ul>
+        <li>🎥 <b>Live Video Rooms:</b> Stream Video SDK integration with server-side tokens &amp; recording playback</li>
+        <li>🧠 <b>Synced Monaco Editor:</b> Per-call state sync with last-writer tracking to suppress echo updates</li>
+        <li>⚡ <b>Remote Execution:</b> Multi-language code execution (JS, Python, Java) via the Piston API</li>
+        <li>🗄️ <b>Serverless Backend:</b> 4 Convex tables &amp; 15 real-time queries/mutations with role-based access control</li>
+        <li>🔐 <b>Auth &amp; Webhooks:</b> Clerk auth synced to Convex via Svix-verified <code>user.created</code> webhooks</li>
+      </ul>
+      <p><b>Tech:</b> Next.js 14, TypeScript, Convex, Clerk, Stream Video, Monaco, Piston API · <a href="https://github.com/varun-2122/InterviewHub">GitHub</a> · <a href="https://interviewhub-project.vercel.app/">Live Demo</a></p>
     </td>
     <td width="50%" valign="top">
-      <b><a href="https://github.com/varun-2122/FlyDecode3D">FlyDecode3D</a></b> · 🚧 <i>In Progress</i><br/>
-      Live 3D fly trajectory reconstruction &amp; saccade analysis from velocity vectors over WebSockets.<br/><br/>
-      <code>Python</code> <code>FastAPI</code> <code>WebSockets</code> <code>Next.js</code> <code>TypeScript</code> <code>Three.js</code><br/><br/>
-      ⭐ Trapezoidal integration with ZUPT drift control, adaptive MAD segmentation &amp; live 3D viewer
+      <h3>🛸 <a href="https://github.com/varun-2122/FlyDecode3D">FlyDecode3D — 3D Trajectory Reconstruction</a></h3>
+      <p><b>Real-Time 3D Flight Path &amp; Saccade Analysis Pipeline · 🚧 In Progress</b></p>
+      <ul>
+        <li>📐 <b>Numerical Integration:</b> Real-<code>dt</code> trapezoidal integration from <code>(vx, vy, vz)</code> with ZUPT drift control</li>
+        <li>📊 <b>Adaptive Segmentation:</b> MAD-based hysteresis thresholding &amp; saccade heading-peak detection</li>
+        <li>🔌 <b>Live Streaming:</b> FastAPI WebSocket gateway replaying frames, segments &amp; decoded symbols</li>
+        <li>🌐 <b>Interactive 3D UI:</b> Next.js + React Three Fiber 3D viewer with live segment timeline</li>
+        <li>🧪 <b>Ground-Truth Sim:</b> Built-in synthetic 3D fly simulator for measurable path &amp; decoder accuracy</li>
+      </ul>
+      <p><b>Tech:</b> Python 3.11, FastAPI, WebSockets, NumPy/SciPy, Next.js, TypeScript, React Three Fiber · <a href="https://github.com/varun-2122/FlyDecode3D">GitHub</a></p>
     </td>
   </tr>
 </table>
