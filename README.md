@@ -18,20 +18,39 @@
 
 ```js
 const varun = {
-  sayHi: () => "Hey! I'm Varun — I build backends that don't fold under race conditions.",
-  campus: "B.Tech IT @ IIIT Bhopal ('28) · Event Exec @ Codame-CP",
-  lastSummer: "SWE Intern @ Beyond Innovation — profiled slow APIs & squashed prod sync bugs",
-  whatTurnsMyGears: {
-    concurrency: "Optimistic locking, ACID transactions & goroutine worker pools",
-    realTime: "WebSocket telemetry streams, collaborative editors & low-latency state sync",
-    algorithms: "1,000+ DSA problems deep — graphs, DP & competitive programming",
+  identity: "Varun Dixit — Backend & Full-Stack Engineer",
+  education: "B.Tech IT @ IIIT Bhopal (2024–2028) | Core CS: OS, DBMS, CN, OOP",
+  philosophy: "Write code that survives concurrency, fails loudly, and scales cleanly.",
+
+  impactInProduction: {
+    internship: "Software Engineer Intern @ Beyond Innovation (May–Jul 2026)",
+    delivered: [
+      "⚡ Profiled production bottlenecks & shipped PRs that reduced API response times",
+      "🔄 Audited backend data sync paths to catch & eliminate sync errors early",
+      "🖥️ Built multi-step React/Next.js workflows with consistent cross-view state",
+    ],
   },
-  currentlyShipping: [
-    "🛸 FlyDecode3D — live 3D fly trajectory & saccade decoder over WebSockets",
-    "🛒 FlashCart — Clean Architecture Go engine built for flash-sale traffic",
-  ],
-  askMeAbout: ["Optimistic locking vs SELECT FOR UPDATE", "ZUPT drift control", "Unit of Work in Go"],
-  status: "Open to Backend / SDE Internships (Jan–Jun 2027 & Summer 2027) 🚀",
+
+  engineeringDepth: {
+    concurrencyAndData: [
+      "🔒 Prevented overselling & double-booking via optimistic version locking (Go + SQL)",
+      "🔄 Implemented Unit of Work ACID transactions & stale-hold expiry recovery",
+      "⚡ Decoupled heavy workloads using buffered Go worker pools & Redis caching",
+    ],
+    realtimeAndSystems: [
+      "🎥 Built live video + synced Monaco interview rooms (WebRTC, Convex, Piston)",
+      "🛸 Streaming real-time 3D trajectory & ZUPT drift-corrected telemetry via WebSockets",
+      "📊 Production observability with structured slog JSON logs, Prometheus & OTel",
+    ],
+    problemSolving: [
+      "🏆 Codeforces Expert (1609 · top 12%) & LeetCode Knight (1857 · top 6%)",
+      "🧠 1,000+ DSA problems solved · Top 3.5% Flipkart Grid 8.0 · 23rd OPTIGO'26",
+    ],
+  },
+
+  communityImpact: "Event Exec @ Codame-CP — scaled GFG contest across 10+ colleges (1,000+ signups)",
+  buildingNext: "Distributed Go services, storage internals & high-throughput backend systems",
+  availability: "Open to Backend / SDE Internships (Jan–Jun 2027 & Summer 2027) 🚀",
 };
 ```
 
