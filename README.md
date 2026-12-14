@@ -1,6 +1,6 @@
 <div align="center">
 
-# Varun Dixit
+# Varun
 
 **Backend & distributed systems | Competitive programmer | Building things that scale**
 
